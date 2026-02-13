@@ -1,0 +1,64 @@
+def add(n1,n2):
+    return n1+n2
+def subtract(n1,n2):
+    return n1-n2
+def multiply (n1,n2):
+    return n1*n2
+def module (n1,n2):
+    return n1%n2
+def power (n1,n2):
+    return n1**n2
+def celcius_to_farehnhiet(c):
+    return(9/5)*c+32
+def farehnhiet_to_celcius(f):
+    return(f-32)*5/9
+
+
+operations={'+':add,
+            '-':subtract,
+            '*':multiply,
+            '%':module,
+            '^':power,}
+converter={'c-f':celcius_to_farehnhiet,
+           'f-c':farehnhiet_to_celcius
+}
+
+while True:
+    mode=input("\nchoose mode: calc/temp/exit: ").lower()
+
+    if mode=="calc":
+        n1=float(input('Enter you 1st number: '))
+
+        while True:
+            for operator in operations:
+                print(operator)
+            symbol=input('select your operator:')
+            if symbol not in operations:
+                print("Invalid operator")
+                continue
+            n2=float(input('Enter your 2nd no: '))    
+            result=operations[symbol](n1,n2)
+            print(f"{n1}{symbol}{n2}={result}")
+
+            choice=input("do you want foward calculations  'y/n': ").lower()
+            if choice=="y":
+                n1=result
+            else:
+                print(result)
+                break
+    elif mode == "temp":
+        for t in converter:
+            print(t,"->",
+                  "celcius_to_farehnhiet" if t=="c-f"
+                    else "farehnhiet_to_celcius")
+
+            choice=input("Choose conversion: ").lower()
+            value=float(input("Enter value: "))
+
+            answer=converter[choice](value)
+            print("Answer :",answer)
+    elif mode=="exit":
+        print("GOODBYE  ")
+        break      
+    else:
+        print("INVALID MODE")       
